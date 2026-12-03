@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Henrique faz 19 🎂</title>
+<meta name="description" content="Acesso restrito. Só abra se você deve 7 conto.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Henrique meu xuxuzinho faz 19 🎂">
+<meta property="og:description" content="Acesso restrito. Só abra se você deve 7 conto.">
+<meta property="og:image" content="https://catalogo-impressao3d.vercel.app/aniversario-henrique/fotos/henrique-05.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --preto: #0b0b0c;
+  --carvao: #161618;
+  --linha: #2a2a2e;
+  --vermelho: #e4002b;
+  --vermelho-esc: #b00020;
+  --branco: #fafaf7;
+  --papel: #f4f1ea;
+  --amarelo: #ffd23f;
+  --cinza: #a3a3ad;
+  --titulo: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --texto: 'Space Grotesk', system-ui, sans-serif;
+  --mao: 'Permanent Marker', 'Comic Sans MS', cursive;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--preto);
+  color: var(--branco);
+  font-family: var(--texto);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body.trancado { overflow: hidden; }
+main, footer { overflow-x: clip; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 22px; border-radius: 999px; border: 2px solid var(--preto);
+  background: var(--branco); color: var(--preto); font-weight: 700; font-size: 16px;
+  text-decoration: none; transition: transform .15s, background .2s;
+}
+.btn:active { transform: scale(.96); }
+.btn:disabled { opacity: .55; cursor: default; }
+.btn-vermelho { background: var(--vermelho); border-color: var(--vermelho); color: #fff; }
+.btn-contorno { background: transparent; border-color: var(--branco); color: var(--branco); }
+.btn-contorno.tocando { background: var(--amarelo); border-color: var(--amarelo); color: var(--preto); }
+.btn-amarelo { background: var(--amarelo); border-color: var(--amarelo); color: var(--preto); }
+
+/* ---------- Portão ---------- */
+.portao {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px;
+  background: repeating-linear-gradient(45deg, #121214 0 16px, #0b0b0c 16px 32px);
+  transition: opacity .6s, visibility .6s;
+}
+.portao.aberto { opacity: 0; visibility: hidden; }
+.portao-caixa {
+  position: relative; width: min(440px, 100%); min-height: 400px;
+  background: var(--papel); color: var(--preto); border-radius: 8px;
+  padding: 36px 24px 28px; box-shadow: 10px 10px 0 var(--vermelho);
+}
+.carimbo {
+  position: absolute; top: -14px; right: -12px; transform: rotate(10deg);
+  border: 3px solid var(--vermelho); color: var(--vermelho); background: rgba(244, 241, 234, .92);
+  font-family: var(--titulo); font-size: 20px; letter-spacing: 2px; padding: 2px 10px;
+}
+.portao-kicker { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: var(--vermelho); }
+.portao h1 { font-family: var(--titulo); font-weight: 400; font-size: 30px; line-height: 1.08; text-transform: uppercase; margin: 8px 0 24px; padding-right: 30px; }
+.portao h1 span { background: var(--amarelo); padding: 0 4px; }
+.pergunta { font-weight: 700; font-size: 20px; line-height: 1.25; margin-bottom: 14px; }
+.botoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.botoes.coluna { flex-direction: column; align-items: stretch; }
+.btn-nao.fugindo { position: absolute; z-index: 2; transition: left .25s, top .25s; }
+.dica { min-height: 24px; margin-top: 14px; font-size: 15px; font-weight: 700; color: var(--vermelho-esc); }
+
+/* ---------- Faixa rolando ---------- */
+.faixa {
+  overflow: hidden; white-space: nowrap; background: var(--vermelho); color: #fff;
+  border-block: 3px solid var(--branco); padding: 8px 0;
+  font-family: var(--titulo); font-size: 22px; letter-spacing: .06em;
+}
+.faixa-trilho { display: inline-flex; animation: rolar 32s linear infinite; }
+.faixa-trilho span { padding: 0 16px; }
+.faixa-trilho span:nth-child(even) { color: var(--preto); }
+@keyframes rolar { to { transform: translateX(-50%); } }
+
+/* ---------- Hero ---------- */
+.hero {
+  max-width: 1100px; margin: 0 auto; min-height: 100svh;
+  display: grid; align-content: center; gap: 36px; padding: 64px 20px 56px;
+}
+@media (min-width: 860px) { .hero { grid-template-columns: 1.25fr .75fr; align-items: center; } }
+.hero-kicker {
+  display: inline-block; background: var(--amarelo); color: var(--preto); transform: rotate(-2deg);
+  font-weight: 700; font-size: 13px; letter-spacing: .15em; text-transform: uppercase; padding: 4px 10px;
+}
+.hero-titulo {
+  font-family: var(--titulo); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(60px, 16vw, 138px); line-height: .9; margin: 18px 0 20px;
+}
+.hero-titulo .linha { display: block; }
+.hero-titulo .dezenove {
+  display: inline-block; color: var(--vermelho); font-size: 1.7em; line-height: .85;
+  text-shadow: 6px 6px 0 var(--branco); transform: rotate(-4deg); margin: 4px 0 10px;
+}
+.hero-sub { font-size: clamp(20px, 4.6vw, 26px); font-weight: 700; line-height: 1.25; max-width: 560px; }
+.hero-desc { color: var(--cinza); margin-top: 12px; max-width: 520px; }
+.hero-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.hero-foto {
+  position: relative; justify-self: center; width: min(300px, 76vw);
+  background: #fff; padding: 12px 12px 56px; transform: rotate(3deg);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .55); cursor: pointer;
+}
+.hero-foto img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 28%; }
+.hero-foto figcaption { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-family: var(--mao); color: var(--preto); font-size: 19px; }
+.fita { position: absolute; top: -14px; left: 50%; width: 110px; height: 30px; transform: translateX(-50%) rotate(-4deg); background: rgba(255, 210, 63, .85); }
+body:not(.liberado) .hero .entra { opacity: 0; transform: translateY(30px); }
+.hero .entra { transition: opacity .8s, transform .8s; }
+.hero .entra:nth-child(2) { transition-delay: .1s; }
+.hero .entra:nth-child(3) { transition-delay: .2s; }
+.hero .entra:nth-child(4) { transition-delay: .3s; }
+.hero .entra:nth-child(5) { transition-delay: .4s; }
+.hero-foto.entra { transition-delay: .35s; }
+body.liberado .hero-foto.entra { transform: rotate(3deg); }
+
+/* ---------- Seções ---------- */
+.secao { max-width: 1100px; margin: 0 auto; padding: 84px 20px; }
+.titulo-secao { font-family: var(--titulo); font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 9vw, 72px); line-height: .95; margin-bottom: 12px; }
+.titulo-secao .num { display: block; font-family: var(--texto); font-size: 14px; font-weight: 700; letter-spacing: .2em; color: var(--vermelho); margin-bottom: 8px; }
+.sub-secao { color: var(--cinza); max-width: 580px; margin-bottom: 36px; }
+.listras {
+  height: 42px; margin: 0 -6vw; transform: rotate(-2deg);
+  background: linear-gradient(var(--vermelho) 0 33.3%, var(--branco) 33.3% 66.6%, var(--preto) 66.6%);
+  border-block: 3px solid var(--branco);
+}
+.revelar { opacity: 0; transform: translateY(26px); transition: opacity .7s, transform .7s; }
+.revelar.visivel { opacity: 1; transform: none; }
+
+/* ---------- Ficha ---------- */
+.ficha { position: relative; max-width: 780px; background: var(--papel); color: var(--preto); border-radius: 10px; overflow: hidden; box-shadow: 12px 12px 0 var(--vermelho); }
+.ficha-topo { display: flex; justify-content: space-between; gap: 12px; background: var(--preto); color: #fff; font-family: var(--titulo); font-size: 17px; letter-spacing: .08em; padding: 10px 18px; }
+.ficha-corpo { display: grid; gap: 22px; padding: 22px 20px 10px; }
+@media (min-width: 640px) { .ficha-corpo { grid-template-columns: 210px 1fr; } }
+.ficha-foto-wrap {
+  position: relative; align-self: start; max-width: 230px; padding: 10px; border: 3px solid var(--preto);
+  background: repeating-linear-gradient(var(--papel) 0 17px, #cfc9bb 17px 18px);
+}
+.ficha-foto-wrap img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; filter: grayscale(.25) contrast(1.05); }
+.ficha-foto-wrap span { position: absolute; left: 10px; right: 10px; bottom: 10px; background: var(--preto); color: #fff; text-align: center; font-family: var(--titulo); letter-spacing: .12em; font-size: 15px; padding: 3px 0; }
+.ficha dl { display: grid; grid-template-columns: 1fr; gap: 2px 14px; font-size: 15.5px; }
+@media (min-width: 420px) { .ficha dl { grid-template-columns: 128px 1fr; } }
+.ficha dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #6b6b72; padding-top: 9px; }
+.ficha dd { font-weight: 500; border-bottom: 1px dashed #c9c4b8; padding: 6px 0 8px; }
+.ficha-rodape { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 20px 22px; }
+.ficha-assinatura { font-size: 13px; color: #6b6b72; }
+.ficha-assinatura b { display: block; font-family: var(--mao); font-weight: 400; font-size: 26px; color: var(--preto); line-height: 1.1; }
+.carimbo-vo { transform: rotate(-9deg); border: 3px solid var(--vermelho); color: var(--vermelho); font-family: var(--titulo); font-size: 17px; letter-spacing: .06em; padding: 4px 12px; text-align: center; line-height: 1.1; }
+
+/* ---------- Números ---------- */
+.numeros { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 780px) { .numeros { grid-template-columns: repeat(4, 1fr); } }
+.numero { background: var(--carvao); border: 1px solid var(--linha); border-radius: 16px; padding: 18px 16px; }
+.numero b { display: block; font-family: var(--titulo); font-weight: 400; font-size: clamp(42px, 10vw, 62px); line-height: 1; font-variant-numeric: tabular-nums; }
+.numero span { display: block; font-weight: 700; margin-top: 6px; line-height: 1.25; }
+.numero small { display: block; color: var(--cinza); font-size: 13px; margin-top: 6px; line-height: 1.35; }
+.numero.largo { grid-column: span 2; }
+.numero.vermelho { background: var(--vermelho); border-color: var(--vermelho); }
+.numero.vermelho small { color: rgba(255, 255, 255, .88); }
+.numero.amarelo { background: var(--amarelo); border-color: var(--amarelo); color: var(--preto); }
+.numero.amarelo small { color: rgba(0, 0, 0, .65); }
+
+/* ---------- Conversas ---------- */
+.chat { display: flex; flex-direction: column; gap: 4px; margin: 14px 0 4px; }
+.chat-quando { align-self: center; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--cinza); background: rgba(255, 255, 255, .06); border-radius: 999px; padding: 2px 10px; margin-bottom: 6px; }
+.bolha { width: fit-content; max-width: 86%; padding: 7px 12px; border-radius: 16px; font-size: 15.5px; line-height: 1.35; background: #2b2b30; color: #fff; border-bottom-left-radius: 5px; }
+.bolha.eu { align-self: flex-end; background: var(--vermelho); border-radius: 16px; border-bottom-right-radius: 5px; }
+.censura { display: inline-block; width: 3.2em; height: .9em; background: #000; vertical-align: -1px; border-radius: 2px; }
+.chat.claro .chat-quando { color: #6b6b72; background: rgba(0, 0, 0, .06); }
+.chat.claro .bolha { background: #e2ddd1; color: #111; }
+.chat.claro .bolha.eu { background: var(--vermelho); color: #fff; }
+.audios { display: grid; grid-template-columns: repeat(3, auto); gap: 4px; width: fit-content; }
+.audio { display: inline-flex; align-items: center; gap: 6px; background: #2b2b30; border-radius: 14px; padding: 6px 10px; font-size: 13px; }
+.audio i { width: 44px; height: 14px; background: repeating-linear-gradient(90deg, #d4d4d8 0 2px, transparent 2px 4px); mask: linear-gradient(90deg, #000 0 100%); clip-path: polygon(0 40%, 10% 10%, 20% 60%, 30% 0, 40% 50%, 50% 20%, 60% 70%, 70% 10%, 80% 50%, 90% 30%, 100% 60%, 100% 100%, 0 100%); }
+
+/* ---------- Processo (dívida) ---------- */
+.processo { position: relative; max-width: 680px; background: var(--papel); color: var(--preto); border-radius: 10px; padding: 22px; box-shadow: 12px 12px 0 var(--amarelo); }
+.processo-cabeca { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-family: var(--titulo); font-size: 15px; letter-spacing: .06em; border-bottom: 2px solid var(--preto); padding-bottom: 10px; margin-bottom: 4px; }
+.rotulo { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #6b6b72; margin-top: 18px; }
+.valor { font-family: var(--titulo); font-size: clamp(44px, 12vw, 80px); line-height: 1.05; color: var(--vermelho); font-variant-numeric: tabular-nums; }
+.valor-original { font-family: var(--titulo); font-size: 28px; text-decoration: line-through; text-decoration-color: var(--vermelho); }
+.linha-dado { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 10px 0; border-bottom: 1px dashed #c9c4b8; font-size: 15.5px; }
+.linha-dado b { font-family: var(--titulo); font-weight: 400; font-size: 26px; }
+.processo .botoes { margin-top: 18px; }
+.processo .btn-contorno { border-color: var(--preto); color: var(--preto); }
+.nota { font-size: 13px; color: #6b6b72; margin-top: 14px; }
+
+/* ---------- Galeria ---------- */
+.galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+@media (min-width: 780px) { .galeria { grid-template-columns: repeat(3, 1fr); gap: 30px; } }
+.polaroid { display: block; width: 100%; background: #fff; color: var(--preto); padding: 10px 10px 0; text-align: left; box-shadow: 0 14px 30px rgba(0, 0, 0, .5); transform: rotate(var(--r, 0deg)); transition: transform .25s; }
+.polaroid:hover, .polaroid:focus-visible { transform: rotate(0deg) scale(1.03); }
+.polaroid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.polaroid span { display: block; font-family: var(--mao); font-size: 14.5px; line-height: 1.25; padding: 10px 2px 14px; min-height: 66px; }
+.polaroid.larga { grid-column: 1 / -1; }
+.polaroid.larga img { aspect-ratio: 3 / 2; }
+@media (min-width: 780px) { .polaroid.larga { grid-column: span 2; } .polaroid.larga img { aspect-ratio: auto; height: calc(100% - 66px); } }
+.lightbox { position: fixed; inset: 0; z-index: 45; display: grid; place-items: center; padding: 20px; background: rgba(0, 0, 0, .93); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+.lightbox.aberto { opacity: 1; visibility: visible; }
+.lightbox figure { max-width: min(560px, 100%); }
+.lightbox img { max-height: 70vh; width: auto; margin: 0 auto; border: 8px solid #fff; }
+.lightbox figcaption { font-family: var(--mao); font-size: 22px; line-height: 1.3; text-align: center; margin-top: 16px; }
+.fechar { position: absolute; top: 12px; right: 12px; width: 48px; height: 48px; font-size: 30px; line-height: 1; }
+
+/* ---------- Top 10 ---------- */
+.ranking { display: grid; gap: 18px; }
+@media (min-width: 860px) { .ranking { grid-template-columns: repeat(2, 1fr); align-items: start; } }
+.momento { position: relative; overflow: hidden; background: var(--carvao); border: 1px solid var(--linha); border-radius: 20px; padding: 22px 20px 20px; }
+.posicao { position: absolute; top: 2px; right: 14px; font-family: var(--titulo); font-size: 86px; line-height: 1; color: transparent; -webkit-text-stroke: 2px #3d3d44; }
+.momento h3 { font-family: var(--titulo); font-weight: 400; font-size: 28px; line-height: 1.05; text-transform: uppercase; padding-right: 76px; }
+.comentario { margin-top: 12px; font-size: 14.5px; color: #d4d4d8; border-left: 3px solid var(--vermelho); padding-left: 10px; }
+.reagir { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; border: 1px solid #3d3d44; border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+.reagir:active { transform: scale(.94); }
+.momento.campeao { grid-column: 1 / -1; background: var(--vermelho); border-color: var(--vermelho); }
+.momento.campeao .posicao { -webkit-text-stroke: 2px rgba(255, 255, 255, .55); font-size: 120px; }
+.momento.campeao h3 { font-size: clamp(30px, 6vw, 44px); }
+.momento.campeao .bolha { background: rgba(0, 0, 0, .32); }
+.momento.campeao .comentario { color: #fff; border-color: var(--branco); }
+.momento.campeao .reagir { border-color: rgba(255, 255, 255, .6); }
+.momento.campeao .chat-quando { color: #fff; background: rgba(0, 0, 0, .2); }
+.subtitulo-mencoes { font-family: var(--titulo); font-weight: 400; font-size: 32px; text-transform: uppercase; margin: 56px 0 6px; }
+.mencoes { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px 4px 22px; }
+.mencao { flex: 0 0 min(80%, 300px); scroll-snap-align: start; background: var(--amarelo); color: var(--preto); border-radius: 16px; padding: 18px; font-weight: 700; font-size: 17px; line-height: 1.3; transform: rotate(var(--r, 0deg)); }
+.mencao small { display: block; margin-top: 12px; font-weight: 500; font-size: 13px; opacity: .7; }
+.mencao:nth-child(3n+2) { background: var(--branco); }
+.mencao:nth-child(3n) { background: var(--vermelho); color: #fff; }
+
+/* ---------- Bolo ---------- */
+.bolo-area { display: grid; justify-items: center; text-align: center; }
+.bolo-area .sub-secao { margin-inline: auto; }
+.bolo { position: relative; width: min(340px, 88vw); margin: 96px auto 0; }
+.velas { position: absolute; left: 7%; right: 7%; bottom: 100%; height: 50px; display: flex; justify-content: space-between; align-items: flex-end; }
+.vela { position: relative; width: 9px; height: 44px; padding: 0; border-radius: 3px; background: repeating-linear-gradient(135deg, #fff 0 5px, var(--vermelho) 5px 10px); }
+.vela::before { content: ""; position: absolute; inset: -26px -4px -4px; }
+.chama { position: absolute; left: 50%; bottom: 100%; width: 12px; height: 20px; margin-left: -6px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: radial-gradient(circle at 50% 70%, #fff 0 15%, var(--amarelo) 32%, #ff7a00 68%, transparent 72%); transform-origin: 50% 100%; animation: tremer .22s infinite alternate; transition: opacity .3s, transform .3s; }
+.vela.apagada .chama { opacity: 0; transform: scale(.2); animation: none; }
+.vela.apagada::after { content: ""; position: absolute; left: 50%; bottom: 100%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: rgba(220, 220, 220, .75); animation: fumaca 1.1s ease-out forwards; pointer-events: none; }
+@keyframes tremer { from { transform: rotate(-5deg) scaleY(1); } to { transform: rotate(5deg) scaleY(1.14); } }
+@keyframes fumaca { to { transform: translateY(-44px) scale(3.2); opacity: 0; } }
+.camada { position: relative; height: 62px; }
+.camada-1 { background: var(--branco); border-radius: 16px 16px 6px 6px; }
+.camada-1::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 14px; background: var(--vermelho); border-radius: 16px 16px 0 0; }
+.camada-1 i { position: absolute; top: 0; width: 15px; background: var(--vermelho); border-radius: 0 0 8px 8px; }
+.camada-2 { background: var(--vermelho); margin: 0 -5%; border-radius: 6px; }
+.camada-3 { display: grid; place-items: center; background: #1d1d20; margin: 0 -10%; border-radius: 6px 6px 14px 14px; font-family: var(--titulo); font-size: 30px; letter-spacing: .1em; color: #fff; }
+.prato { height: 16px; margin: 0 -16%; background: #d4d4d8; border-radius: 50%; }
+.bolo-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 34px; }
+.bolo-msg { min-height: 52px; margin-top: 18px; font-weight: 700; font-size: 18px; max-width: 520px; }
+
+/* ---------- Pauta ---------- */
+.intimacao { max-width: 580px; margin-top: 8px; color: var(--cinza); font-size: 15px; }
+.intimacao b { color: var(--branco); }
+.pauta { list-style: none; display: grid; gap: 8px; max-width: 580px; margin-top: 28px; }
+.pauta label { display: flex; gap: 12px; align-items: flex-start; background: var(--carvao); border: 1px solid var(--linha); border-radius: 14px; padding: 14px; cursor: pointer; }
+.pauta input { appearance: none; -webkit-appearance: none; flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-top: 1px; border: 2px solid var(--branco); border-radius: 7px; cursor: pointer; }
+.pauta input:checked { background: var(--vermelho); border-color: var(--vermelho); }
+.pauta input:checked::after { content: "✓"; color: #fff; font-weight: 700; font-size: 15px; }
+.pauta input:checked + span { text-decoration: line-through; opacity: .55; }
+.pauta small { display: block; color: var(--cinza); font-size: 13px; margin-top: 2px; }
+
+/* ---------- Rodapé, toast, confete ---------- */
+footer { text-align: center; color: var(--cinza); font-size: 16px; padding: 30px 20px 70px; }
+.fim-titulo { font-family: var(--titulo); text-transform: uppercase; color: var(--branco); font-size: clamp(40px, 10vw, 72px); line-height: 1; margin-bottom: 8px; }
+.fim-assinatura { font-family: var(--mao); color: var(--vermelho); font-size: 20px; margin-top: 14px; }
+.toast { position: fixed; left: 50%; bottom: 22px; z-index: 60; max-width: 90vw; transform: translate(-50%, calc(100% + 40px)); visibility: hidden; background: var(--amarelo); color: var(--preto); font-weight: 700; text-align: center; padding: 12px 18px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); transition: transform .3s, visibility .3s; }
+.toast.ativo { transform: translate(-50%, 0); visibility: visible; }
+.flutuante { position: fixed; z-index: 60; font-size: 28px; pointer-events: none; animation: subir 1.2s ease-out forwards; }
+@keyframes subir { to { transform: translateY(-120px) scale(1.4); opacity: 0; } }
+#confete { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 55; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .revelar, body:not(.liberado) .hero .entra { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body class="trancado">
+
+<!-- ================= PORTÃO ================= -->
+<div class="portao" id="portao" role="dialog" aria-modal="true" aria-labelledby="portao-titulo">
+  <div class="portao-caixa">
+    <div class="carimbo">CONFIDENCIAL</div>
+    <p class="portao-kicker">acesso restrito</p>
+    <h1 id="portao-titulo">Este site contém informações sigilosas sobre <span>Henrique (meu xuxuzinho)</span></h1>
+
+    <div data-etapa="1">
+      <p class="pergunta">Você é o Henrique?</p>
+      <div class="botoes">
+        <button class="btn btn-vermelho" id="btn-sim" type="button">Sou eu, porra</button>
+        <button class="btn btn-nao" id="btn-nao" type="button">Não</button>
+      </div>
+      <p class="dica" id="dica-nao" aria-live="polite"></p>
+    </div>
+
+    <div data-etapa="2" hidden>
+      <p class="pergunta">Confirmação de identidade: quanto você me deve?</p>
+      <div class="botoes coluna">
+        <button class="btn opcao" type="button" data-resp="7">R$ 7 (picanha de almiço)</button>
+        <button class="btn opcao" type="button" data-resp="7k">R$ 7 mil</button>
+        <button class="btn opcao" type="button" data-resp="sei">Não sei quando recebo</button>
+      </div>
+      <p class="dica" id="dica-resp" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<main>
+<!-- ================= HERO ================= -->
+<header class="hero" id="topo">
+  <div>
+    <span class="hero-kicker entra">comunicado oficial · 03/12/2026</span>
+    <h1 class="hero-titulo entra">
+      <span class="linha">Feliz</span>
+      <span class="dezenove">19</span>
+      <span class="linha">xuxuzinho</span>
+    </h1>
+    <p class="hero-sub entra">19 anos na cara e a vó ainda paga as coisas.</p>
+    <p class="hero-desc entra">Você manda 9 áudios seguidos, então eu fiz um site. Agora estamos quites. Menos nos 7 conto: nisso a gente não tá quite.</p>
+    <div class="hero-acoes entra">
+      <a class="btn btn-vermelho" href="#ficha">Desce aí, fiot ↓</a>
+      <button class="btn btn-contorno" type="button" data-musica>▶ Parabéns versão 8-bit</button>
+    </div>
+  </div>
+  <figure class="hero-foto entra" id="hero-foto">
+    <span class="fita"></span>
+    <img src="../aniversario-henrique/fotos/henrique-01.jpg" alt="Henrique deitado na cama, mexendo no celular" width="264" height="587">
+    <figcaption>v19.0, agora com barba</figcaption>
+  </figure>
+</header>
+
+<div class="faixa" aria-hidden="true">
+  <div class="faixa-trilho">
+    <span>PPRT</span><span>ZIKA</span><span>TLGD</span><span>BGLH</span><span>SLK</span><span>MARCHA</span><span>BALA</span><span>DMR</span><span>KRL</span><span>FELIZ 19</span>
+    <span>PPRT</span><span>ZIKA</span><span>TLGD</span><span>BGLH</span><span>SLK</span><span>MARCHA</span><span>BALA</span><span>DMR</span><span>KRL</span><span>FELIZ 19</span>
+  </div>
+</div>
+
+<!-- ================= 01 FICHA ================= -->
+<section class="secao" id="ficha">
+  <h2 class="titulo-secao revelar"><span class="num">01</span>Ficha do elemento</h2>
+  <p class="sub-secao revelar">Dados levantados pela inteligência da resenha a partir de 3 meses de conversa no zap.</p>
+  <article class="ficha revelar">
+    <div class="ficha-topo"><span>FICHA TÉCNICA · RESENHA</span><span>Nº 019</span></div>
+    <div class="ficha-corpo">
+      <div class="ficha-foto-wrap">
+        <img src="../aniversario-henrique/fotos/henrique-08.jpg" alt="Henrique vesgo, com camisa polo da seleção" width="440" height="587" loading="lazy">
+        <span>HENRIQUE · 19</span>
+      </div>
+      <dl>
+        <dt>Nome</dt><dd>Henrique “meu xuxuzinho”</dd>
+        <dt>Idade</dt><dd>19 (cara de bebê se tirar a barba)</dd>
+        <dt>Endereço</dt><dd>Longe demais de Londrina</dd>
+        <dt>Time</dt><dd>São Paulo. “Eu amo São Paulo” (ele falou da cidade, mas vale)</dd>
+        <dt>Profissão</dt><dd>“Trabalho. Muito trabalho.” (fonte: ele mesmo)</dd>
+        <dt>Estado civil</dt><dd>“A muié decidiu, não vou contra”</dd>
+        <dt>Ex-currículo</dt><dd>J., A. E. e A. J. (nomes protegidos pelo programa de proteção à testemunha)</dd>
+        <dt>Patrocínio</dt><dd>Vovó</dd>
+        <dt>Carro</dt><dd>O da vó (namorando um Polo desde outubro)</dd>
+        <dt>Limite</dt><dd>1 copo (“to persendo a noçao de quantidade ja”)</dd>
+        <dt>Habilidades</dt><dd>Molho de alho, fofoca, GTA às 4h30 da manhã</dd>
+        <dt>Ponto fraco</dt><dd>Rostos (“sou pessimo de rostos”) e ortografia</dd>
+      </dl>
+    </div>
+    <div class="ficha-rodape">
+      <div class="ficha-assinatura">assinatura do elemento<b>xuxuzinho</b></div>
+      <div class="carimbo-vo">APROVADO<br>PELA VÓ</div>
+    </div>
+  </article>
+</section>
+
+<div class="listras" aria-hidden="true"></div>
+
+<!-- ================= 02 NÚMEROS ================= -->
+<section class="secao" id="numeros">
+  <h2 class="titulo-secao revelar"><span class="num">02</span>Retrospectiva em números</h2>
+  <p class="sub-secao revelar">Nossa conversa de 19/08 a 03/12, auditada. Os números são reais. Infelizmente.</p>
+  <div class="numeros">
+    <div class="numero revelar"><b data-contar="1579">1.579</b><span>mensagens suas</span><small>eu mandei 1.382. tá me devendo mensagem também</small></div>
+    <div class="numero vermelho revelar"><b data-contar="133">133</b><span>áudios</span><small>eu mandei 34. ouvi todos os seus, mereço um troféu</small></div>
+    <div class="numero amarelo revelar"><b data-contar="9">9</b><span>áudios seguidos</span><small>recorde em 03/09, das 14:46 às 14:57</small></div>
+    <div class="numero revelar"><b data-contar="45">45</b><span>“viado”</span><small>carinhosamente</small></div>
+    <div class="numero revelar"><b data-contar="25">25</b><span>“porra”</span><small>eu falei 3. sou um lorde</small></div>
+    <div class="numero revelar"><b data-contar="24">24</b><span>“bglh”</span><small>eu falei 0</small></div>
+    <div class="numero revelar"><b data-contar="12">12</b><span>“zika”</span><small>eu falei 0. a palavra é sua</small></div>
+    <div class="numero revelar"><b data-contar="12">12</b><span>“muié”</span><small>menções à chefe</small></div>
+    <div class="numero vermelho largo revelar"><b data-contar="1">1</b><span>pedido de 7 conto</span><small>status: em aberto. veja o processo abaixo</small></div>
+    <div class="numero largo revelar"><b data-contar="22">22</b><span>“tlgd”</span><small>tlgd?</small></div>
+  </div>
+</section>
+
+<!-- ================= 03 PROCESSO ================= -->
+<section class="secao" id="divida">
+  <h2 class="titulo-secao revelar"><span class="num">03</span>Processo nº 7/2026</h2>
+  <p class="sub-secao revelar">Ação de cobrança da picanha. Juros correndo em tempo real, igual agiota.</p>
+  <article class="processo revelar">
+    <div class="processo-cabeca"><span>COBRANÇA EXTRAJUDICIAL</span><span>PICANHA DE ALMIÇO</span></div>
+    <div class="chat claro">
+      <span class="chat-quando">28/08/2026 · 12:29</span>
+      <span class="bolha">viado</span>
+      <span class="bolha">salva eu</span>
+      <span class="bolha">7 conto</span>
+      <span class="bolha">te pago segunda</span>
+      <span class="bolha">ou amanha</span>
+      <span class="bolha">nao sei quando recebo</span>
+    </div>
+    <span class="rotulo">valor original</span>
+    <div class="valor-original">R$ 7,00</div>
+    <span class="rotulo">valor corrigido (juros de agiota: 2% ao dia)</span>
+    <div class="valor" id="valor-divida">R$ 7,0000</div>
+    <div class="linha-dado"><span>Segundas-feiras desde o “te pago segunda”</span><b id="segundas">–</b></div>
+    <div class="linha-dado"><span>“Amanhãs” que já passaram</span><b id="amanhas">–</b></div>
+    <div class="botoes">
+      <button class="btn btn-vermelho" id="btn-pagar" type="button">Pagar agora</button>
+      <button class="btn btn-contorno" id="btn-pedir" type="button">Pedir mais 7 conto</button>
+    </div>
+    <p class="dica" id="resposta-divida" aria-live="polite"></p>
+    <p class="nota">*Se já pagou, o setor de cobrança não foi avisado. No mesmo dia, o devedor declarou: “acha que eu vou querer 7k”.</p>
+  </article>
+</section>
+
+<div class="listras" aria-hidden="true"></div>
+
+<!-- ================= 04 GALERIA ================= -->
+<section class="secao" id="galeria">
+  <h2 class="titulo-secao revelar"><span class="num">04</span>A evolução do xuxuzinho</h2>
+  <p class="sub-secao revelar">Acervo histórico. Toque nas fotos pra ampliar (por sua conta e risco).</p>
+  <div class="galeria revelar">
+    <button class="polaroid" type="button" style="--r:-3deg"><img src="../aniversario-henrique/fotos/henrique-05.jpg" alt="Henrique fazendo biquinho" width="440" height="587" loading="lazy"><span>Biquinho de quem acabou de pedir 7 conto</span></button>
+    <button class="polaroid" type="button" style="--r:2.5deg"><img src="../aniversario-henrique/fotos/henrique-02.jpg" alt="Henrique de camisa do São Paulo apontando pra câmera" width="440" height="587" loading="lazy"><span>Apontando pra quem vai pagar a conta (spoiler: a muié)</span></button>
+    <button class="polaroid" type="button" style="--r:-1.5deg"><img src="../aniversario-henrique/fotos/henrique-07.jpg" alt="Henrique de língua de fora, com camisa do São Paulo" width="440" height="587" loading="lazy"><span>Cara de quem pagou inteira no cinema. De novo.</span></button>
+    <button class="polaroid" type="button" style="--r:3deg"><img src="../aniversario-henrique/fotos/henrique-04.jpg" alt="Henrique posando com um Homem-Aranha numa feira" width="440" height="587" loading="lazy"><span>Encontro com o ídolo. Foi o Homem-Aranha que pediu a foto.</span></button>
+    <button class="polaroid" type="button" style="--r:-2.5deg"><img src="../aniversario-henrique/fotos/henrique-06.jpg" alt="Henrique de uniforme dentro de um ônibus" width="440" height="587" loading="lazy"><span>Prova documental de que ele trabalha (a única)</span></button>
+    <button class="polaroid" type="button" style="--r:1.5deg"><img src="../aniversario-henrique/fotos/henrique-03.jpg" alt="Henrique deitado, olhando o celular" width="440" height="587" loading="lazy"><span>Lendo minha mensagem e preparando 9 áudios de resposta</span></button>
+    <button class="polaroid larga" type="button" style="--r:-1deg"><img src="../aniversario-henrique/fotos/henrique-09.jpg" alt="Quatro amigos sem camisa numa festa" width="600" height="400" loading="lazy"><span>“bebi praticamente um copo so” (ele, sempre)</span></button>
+  </div>
+</section>
+
+<!-- ================= 05 TOP 10 ================= -->
+<section class="secao" id="top10">
+  <h2 class="titulo-secao revelar"><span class="num">05</span>Top 10 momentos de 2026</h2>
+  <p class="sub-secao revelar">Ranking oficial, com prints transcritos fielmente. Os erros de digitação são todos originais.</p>
+  <div class="ranking">
+
+    <article class="momento revelar">
+      <span class="posicao">10</span>
+      <h3>O professor de português</h3>
+      <div class="chat">
+        <span class="chat-quando">14/10 · 21:20</span>
+        <span class="bolha">ela disse que "te levantou pra cima"</span>
+        <span class="bolha">se levantou, ja foi pra cima</span>
+        <span class="bolha">pleonasmo vicioso</span>
+        <span class="bolha">mal, to estudando um tanto</span>
+      </div>
+      <p class="comentario">O mesmo autor de “almiço” e “trsbalahar”.</p>
+      <button class="reagir" type="button" data-id="10">😂 <b>0</b></button>
+    </article>
+
+    <article class="momento revelar">
+      <span class="posicao">9</span>
+      <h3>O lobo de Wall Street</h3>
+      <div class="chat">
+        <span class="chat-quando">06/10 · 07:51</span>
+        <span class="bolha">dolar abaixou</span>
+        <span class="bolha">compro dolar e invisto no mercado americano ou invisto em cripto?</span>
+        <span class="bolha">ou espero?</span>
+        <span class="bolha">agora to com 200 conto sobrando só</span>
+      </div>
+      <p class="comentario">Gestor de fundos às 7h51 da manhã.</p>
+      <button class="reagir" type="button" data-id="9">😂 <b>0</b></button>
+    </article>
+
+    <article class="momento revelar">
+      <span class="posicao">8</span>
+      <h3>O chef</h3>
+      <div class="chat">
+        <span class="chat-quando">24/10 · 12:58</span>
+        <span class="bolha eu">Alho, óleo, sal, creme de leite</span>
+        <span class="bolha">vou jogar um queijo</span>
+        <span class="bolha">voloquei requeijao</span>
+        <span class="bolha">e parmesao</span>
+        <span class="bolha">ficou bala demais pqp</span>
+      </div>
+      <p class="comentario">Receita original: 4 ingredientes. Versão Henrique: 3 queijos.</p>
+      <button class="reagir" type="button" data-id="8">😂 <b>0</b></button>
+    </article>
+
+    <article class="momento revelar">
+      <span class="posicao">7</span>
+      <h3>O perfume</h3>
+      <div class="chat">
+        <span class="chat-quando">30/11 · 21:18</span>
+        <span class="bolha">irmao</span>
+        <span class="bolha">o perfume é ABSURDO</span>
+        <span class="bolha">11h de fixaçao</span>
+        <span class="bolha">so nao ficou mais pq tomei banho</span>
+      </div>
+      <p class="comentario">Ou seja: ele toma banho. Informação importante.</p>
+      <button class="reagir" type="button" data-id="7">😂 <b>0</b></button>
+    </article>
+
+    <article class="momento revelar">
+      <span class="posicao">6</span>
+      <h3>O gamer responsável</h3>
+      <div class="chat">
+        <span class="chat-quando">19/11 · 07:21</span>
+        <span class="bolha">dormi as 04h30</span>
+        <span class="bolha">p vir trabakhar as 05h</span>
+        <span class="bolha eu">KKKKKKKKKKKK</span>
+      </div>
+      <p class="comentario">Meia hora de sono por um GTA. Prioridades.</p>
+      <button class="reagir" type="button" data-id="6">😂 <b>0</b></button>
+    </article>
+
+    <article class="momento revelar">
+      <span class="posicao">5</span>
+      <h3>“Vc vive de desculpas”</h3>
+      <div class="chat">
+        <span class="chat-quando">11/10 · 16:02</span>
+        <span class="bolha eu">Um dia eu colo assim, quando tiver carro bom e dinheiro</span>
+        <span class="bolha">vc vive de desculpas</span>
+        <span class="bolha">so uma passagem</span>
+        <span class="bolha">50 conto</span>
+        <span class="bolha">pago 15</span>
+      </div>
+      <p class="comentario">Patrocínio generoso: 30% da passagem. Vindo de quem deve 7 conto.</p>
+      <button class="reagir" type="button" data-id="5">😂 <b>0</b></button>
+    </article>
+
+    <article class="momento revelar">
+      <span class="posicao">4</span>
+      <h3>O plano de vida</h3>
+      <div class="chat">
+        <span class="chat-quando">27/11 · 15:11</span>
+        <span class="bolha">minha vida é minha muie, <span class="censura" title="censurado"></span> e comer</span>
+        <span class="bolha">e trsbalahar</span>
+        <span class="bolha">as vezes roletar</span>
+        <span class="bolha">e jogar gta tb</span>
+      </div>
+      <p class="comentario">Trecho censurado pela classificação indicativa.</p>
+      <button class="reagir" type="button" data-id="4">😂 <b>0</b></button>
+    </article>
+
+    <article class="momento revelar">
+      <span class="posicao">3</span>
+      <h3>Quem manda</h3>
+      <div class="chat">
+        <span class="chat-quando">03/09 · 20:33</span>
+        <span class="bolha">sabadao vou no outback</span>
+        <span class="bolha">sabe a melhor parte?</span>
+        <span class="bolha eu">Sogrão banca?</span>
+        <span class="bolha">A MUIÉ QUE VAI BANCAR</span>
+        <span class="chat-quando">05/09 · 18:49</span>
+        <span class="bolha">muié decidiu</span>
+        <span class="bolha">nao vou contra</span>
+        <span class="bolha">senao apanho</span>
+      </div>
+      <p class="comentario">Bancado no sábado, vestido pela chefe na segunda-feira. Sabe viver.</p>
+      <button class="reagir" type="button" data-id="3">😂 <b>0</b></button>
+    </article>
+
+    <article class="momento revelar">
+      <span class="posicao">2</span>
+      <h3>Os 9 áudios</h3>
+      <div class="chat">
+        <span class="chat-quando">03/09 · 14:46 a 14:57</span>
+        <div class="audios" aria-label="9 mensagens de voz">
+          <span class="audio">▶ <i></i></span><span class="audio">▶ <i></i></span><span class="audio">▶ <i></i></span>
+          <span class="audio">▶ <i></i></span><span class="audio">▶ <i></i></span><span class="audio">▶ <i></i></span>
+          <span class="audio">▶ <i></i></span><span class="audio">▶ <i></i></span><span class="audio">▶ <i></i></span>
+        </div>
+        <span class="bolha">slk</span>
+        <span class="bolha">muito audio</span>
+        <span class="bolha">fodase</span>
+        <span class="bolha">escuta</span>
+      </div>
+      <p class="comentario">Um podcast inteiro em 11 minutos. E ainda manda eu escutar.</p>
+      <button class="reagir" type="button" data-id="2">😂 <b>0</b></button>
+    </article>
+
+    <article class="momento campeao revelar">
+      <span class="posicao">1</span>
+      <h3>A promessa</h3>
+      <div class="chat">
+        <span class="chat-quando">05/09 · 23:44</span>
+        <span class="bolha">bebi praticamente um copo so</span>
+        <span class="bolha">suave</span>
+        <span class="bolha">to persendo a noçao de quantidade ja</span>
+        <span class="bolha">vou parar</span>
+        <span class="bolha">me recuso a ficar bebado pela primeira vez sem vc</span>
+      </div>
+      <p class="comentario">Promessa registrada em cartório. Vai ter que cumprir.</p>
+      <button class="reagir" type="button" data-id="1">😂 <b>0</b></button>
+    </article>
+  </div>
+
+  <h3 class="subtitulo-mencoes revelar">Menções honrosas</h3>
+  <div class="mencoes revelar">
+    <div class="mencao" style="--r:-1.5deg">“oww piranha / vem ca / agora / vai cara / demora da porra / bora fiot / nem fala muito / so opina”<small>29/08, pedindo opinião sobre tatuagem</small></div>
+    <div class="mencao" style="--r:1deg">“gosto de saber da vida de todo mundo / que saco / sou fofoqueiro / e nao sigo mais ngm / e vc nao me atualiza”<small>04/10, a confissão</small></div>
+    <div class="mencao" style="--r:-1deg">“sorte nada / trabalho / muito trabalho”<small>31/08. Minha resposta: “Nem trabalha”</small></div>
+    <div class="mencao" style="--r:1.5deg">“agora tenjo cara de Homem”<small>13/09. Laudo técnico: cara de hominho, só pela barba</small></div>
+    <div class="mencao" style="--r:-1deg">“vou parar de seguir todo mundo dessa codade / sair trocando com um por um / vc primeiro”<small>10/11, ameaçando o melhor amigo</small></div>
+    <div class="mencao" style="--r:1deg">“e nao saio de moto com voce nem FODENDO”<small>10/11, confiança total no motorista</small></div>
+    <div class="mencao" style="--r:-1.5deg">“eu amo sao paulo / to indo num restaurante tematico do bob esponja”<small>31/10, turista profissional</small></div>
+    <div class="mencao" style="--r:1deg">“sou pessimo de rostos”<small>03/10, depois de errar quem tava na foto</small></div>
+    <div class="mencao" style="--r:-1deg">“VIADO / BGLH NADA A VER / VAI SE FUDER”<small>04/10, acusado de estar com saudade da A. J. (era saudade das resenhas, ele jura)</small></div>
+    <div class="mencao" style="--r:1.5deg">“ai eu aproximei da J., que terminou com o N., e eu com a A. E. / ai um fica com um e briga com outro / ai começou briga”<small>14/10, o ensino médio inteiro resumido em uma frase</small></div>
+  </div>
+</section>
+
+<div class="listras" aria-hidden="true"></div>
+
+<!-- ================= 06 BOLO ================= -->
+<section class="secao" id="bolo">
+  <div class="bolo-area">
+    <h2 class="titulo-secao revelar"><span class="num">06</span>Faz um pedido</h2>
+    <p class="sub-secao revelar">19 velas. Toque nelas, use o botão ou assopre de verdade no microfone. Tem uma vela que é igual a você com dinheiro: some e volta.</p>
+    <div class="bolo revelar">
+      <div class="velas" id="velas"></div>
+      <div class="camada camada-1">
+        <i style="left:8%;height:24px"></i><i style="left:23%;height:34px"></i><i style="left:40%;height:20px"></i><i style="left:57%;height:30px"></i><i style="left:74%;height:22px"></i><i style="left:88%;height:32px"></i>
+      </div>
+      <div class="camada camada-2"></div>
+      <div class="camada camada-3">HENRIQUE 19</div>
+      <div class="prato"></div>
+    </div>
+    <div class="bolo-acoes">
+      <button class="btn btn-vermelho" id="btn-assoprar" type="button">💨 Assoprar</button>
+      <button class="btn btn-contorno" id="btn-microfone" type="button">🎤 Assoprar de verdade</button>
+      <button class="btn btn-contorno" type="button" data-musica>🎵 Parabéns</button>
+    </div>
+    <p class="bolo-msg" id="bolo-msg" aria-live="polite"></p>
+  </div>
+</section>
+
+<div class="listras" aria-hidden="true"></div>
+
+<!-- ================= 07 PAUTA ================= -->
+<section class="secao" id="volta">
+  <h2 class="titulo-secao revelar"><span class="num">07</span>Pauta da próxima resenha</h2>
+  <p class="intimacao revelar">Responsável pela resenha: <b>eu</b>. Fui intimado em 03/10: “se vc nao fizer uma redenha em dezembro vai ser cuzao. vc é o responsavel”.</p>
+
+  <ul class="pauta revelar">
+    <li><label><input type="checkbox" data-id="churrasco"><span>Churrasco sem miséria<small>prometido em 24/10</small></span></label></li>
+    <li><label><input type="checkbox" data-id="molho"><span>Molho de alho<small>com queijo, requeijão e parmesão, óbvio</small></span></label></li>
+    <li><label><input type="checkbox" data-id="bebedeira"><span>Primeira bebedeira oficial<small>a promessa de 05/09 tem que ser cumprida</small></span></label></li>
+    <li><label><input type="checkbox" data-id="moto"><span>NÃO andar de moto comigo<small>“nem FODENDO”, 10/11</small></span></label></li>
+    <li><label><input type="checkbox" data-id="divida"><span>Pagar os 7 conto<small>opcional (mentira)</small></span></label></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p class="fim-titulo">Feliz 19, xuxuzinho</p>
+  <p>Agora paga os 7 conto.</p>
+  <p class="fim-assinatura">— Paulo, setor de cobrança da resenha</p>
+</footer>
+
+<!-- Ampliação das fotos -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="fechar" type="button" aria-label="Fechar">×</button>
+  <figure><img src="" alt=""><figcaption></figcaption></figure>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="confete" aria-hidden="true"></canvas>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduzMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const guardar = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* modo privado */ } },
+  };
+
+  /* ---------- Toast ---------- */
+  const toastEl = $('#toast');
+  let toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('ativo');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('ativo'), 2800);
+  }
+
+  /* ---------- Confete ---------- */
+  const canvas = $('#confete');
+  const ctx = canvas.getContext('2d');
+  const CORES = ['#e4002b', '#fafaf7', '#0b0b0c', '#ffd23f'];
+  let pecas = [];
+  let animando = false;
+  function ajustarCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * dpr;
+    canvas.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  addEventListener('resize', ajustarCanvas);
+  ajustarCanvas();
+  function confete(qtd = 180, x = innerWidth / 2, y = innerHeight * 0.35) {
+    if (reduzMovimento) return;
+    for (let i = 0; i < qtd; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const vel = 3 + Math.random() * 9;
+      pecas.push({
+        x, y, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel - 6,
+        w: 6 + Math.random() * 7, h: 8 + Math.random() * 10,
+        rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+        cor: CORES[i % CORES.length], vida: 0,
+      });
+    }
+    if (!animando) { animando = true; requestAnimationFrame(passo); }
+  }
+  function passo() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    pecas = pecas.filter(p => p.y < innerHeight + 40 && p.vida < 420);
+    for (const p of pecas) {
+      p.vida++; p.vy += 0.25; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.cor;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      if (p.cor === '#0b0b0c') { ctx.strokeStyle = '#fafaf7'; ctx.lineWidth = 1; ctx.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+      ctx.restore();
+    }
+    if (pecas.length) requestAnimationFrame(passo);
+    else { animando = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+
+  /* ---------- Parabéns 8-bit ---------- */
+  let audioCtx;
+  function ctxAudio() {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  const NOTAS = { G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+  const PARABENS = [
+    ['G4', .75], ['G4', .25], ['A4', 1], ['G4', 1], ['C5', 1], ['B4', 2],
+    ['G4', .75], ['G4', .25], ['A4', 1], ['G4', 1], ['D5', 1], ['C5', 2],
+    ['G4', .75], ['G4', .25], ['G5', 1], ['E5', 1], ['C5', 1], ['B4', 1], ['A4', 2],
+    ['F5', .75], ['F5', .25], ['E5', 1], ['C5', 1], ['D5', 1], ['C5', 3],
+  ];
+  let tocando = false;
+  function tocarParabens() {
+    if (tocando) return;
+    tocando = true;
+    const ac = ctxAudio();
+    const batida = 60 / 160;
+    let t = ac.currentTime + 0.05;
+    const master = ac.createGain();
+    master.gain.value = 0.1;
+    master.connect(ac.destination);
+    for (const [nota, tempos] of PARABENS) {
+      const dur = tempos * batida;
+      const o = ac.createOscillator();
+      const g = ac.createGain();
+      o.type = 'square';
+      o.frequency.value = NOTAS[nota];
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(1, t + 0.01);
+      g.gain.setValueAtTime(1, t + dur * 0.78);
+      g.gain.linearRampToValueAtTime(0, t + dur * 0.95);
+      o.connect(g).connect(master);
+      o.start(t);
+      o.stop(t + dur);
+      t += dur;
+    }
+    $$('[data-musica]').forEach(b => b.classList.add('tocando'));
+    setTimeout(() => {
+      tocando = false;
+      $$('[data-musica]').forEach(b => b.classList.remove('tocando'));
+    }, (t - ac.currentTime) * 1000);
+  }
+  $$('[data-musica]').forEach(b => b.addEventListener('click', tocarParabens));
+
+  /* ---------- Portão ---------- */
+  const portao = $('#portao');
+  const caixa = $('.portao-caixa');
+  const btnNao = $('#btn-nao');
+  const dicaNao = $('#dica-nao');
+  const FRASES_NAO = ['Mentira.', 'Ninguém além do Henrique abriria isso.', 'Para de fugir, fiot.', 'Tá ruim de mira, hein.', 'Aceita, xuxuzinho.'];
+  let fugas = 0;
+  let ultimaFuga = 0;
+
+  function fugir(e) {
+    if (fugas >= FRASES_NAO.length) return;
+    if (e) e.preventDefault();
+    const cx = caixa.getBoundingClientRect();
+    const b = btnNao.getBoundingClientRect();
+    btnNao.classList.add('fugindo');
+    const maxX = Math.max(0, cx.width - b.width - 32);
+    const maxY = Math.max(0, cx.height - b.height - 32);
+    btnNao.style.left = 16 + Math.random() * maxX + 'px';
+    btnNao.style.top = 16 + Math.random() * maxY + 'px';
+    dicaNao.textContent = FRASES_NAO[fugas];
+    fugas++;
+    ultimaFuga = performance.now();
+    if (fugas >= FRASES_NAO.length) btnNao.textContent = 'Tá, sou eu';
+  }
+  function irEtapa2() {
+    $('[data-etapa="1"]').hidden = true;
+    $('[data-etapa="2"]').hidden = false;
+  }
+  btnNao.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') fugir(e); });
+  btnNao.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') fugir(e); });
+  btnNao.addEventListener('click', e => {
+    if (performance.now() - ultimaFuga < 450) return;
+    if (fugas >= FRASES_NAO.length) irEtapa2();
+    else fugir(e);
+  });
+  $('#btn-sim').addEventListener('click', irEtapa2);
+
+  const RESPOSTAS = {
+    '7': 'Correto. Juros correndo desde 28/08. Pode entrar.',
+    '7k': '“Acha que eu vou querer 7k” (você, 28/08). Identidade confirmada.',
+    'sei': 'Resposta oficial do Henrique. Identidade confirmada.',
+  };
+  $$('.opcao').forEach(b => b.addEventListener('click', () => {
+    $('#dica-resp').textContent = RESPOSTAS[b.dataset.resp];
+    $$('.opcao').forEach(x => { x.disabled = true; });
+    setTimeout(() => entrar(true), 1600);
+  }));
+  function entrar(comFesta) {
+    portao.classList.add('aberto');
+    document.body.classList.remove('trancado');
+    document.body.classList.add('liberado');
+    try { sessionStorage.setItem('henrique19', '1'); } catch { /* ok */ }
+    if (comFesta) confete(240);
+  }
+  let jaEntrou = false;
+  try { jaEntrou = sessionStorage.getItem('henrique19') === '1'; } catch { /* ok */ }
+  if (jaEntrou) entrar(false);
+
+  /* ---------- Easter egg na foto do topo ---------- */
+  let toquesFoto = 0;
+  $('#hero-foto').addEventListener('click', () => {
+    toquesFoto++;
+    if (toquesFoto === 7) { toast('7 toques = 7 conto. Coincidência? Paga.'); toquesFoto = 0; }
+  });
+
+  /* ---------- Revelar ao rolar + contadores ---------- */
+  function contar(el) {
+    const alvo = Number(el.dataset.contar);
+    const inicio = performance.now();
+    const dur = 1400;
+    function quadro(agora) {
+      const p = Math.min(1, (agora - inicio) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(alvo * e).toLocaleString('pt-BR');
+      if (p < 1) requestAnimationFrame(quadro);
+    }
+    if (reduzMovimento) return;
+    requestAnimationFrame(quadro);
+  }
+  const observador = new IntersectionObserver(entradas => {
+    for (const en of entradas) {
+      if (!en.isIntersecting) continue;
+      en.target.classList.add('visivel');
+      $$('[data-contar]', en.target).forEach(contar);
+      observador.unobserve(en.target);
+    }
+  }, { threshold: 0.15 });
+  $$('.revelar').forEach(el => observador.observe(el));
+
+  /* ---------- Processo da dívida ---------- */
+  const INICIO_DIVIDA = new Date('2026-08-28T12:29:00-03:00').getTime();
+  const valorEl = $('#valor-divida');
+  function atualizarDivida() {
+    const dias = Math.max(0, (Date.now() - INICIO_DIVIDA) / 864e5);
+    const valor = 7 * Math.pow(1.02, dias);
+    valorEl.textContent = 'R$ ' + valor.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  }
+  function contarSegundas() {
+    const d = new Date(2026, 7, 29);
+    const hoje = new Date();
+    let n = 0;
+    while (d <= hoje) { if (d.getDay() === 1) n++; d.setDate(d.getDate() + 1); }
+    return n;
+  }
+  $('#segundas').textContent = contarSegundas();
+  $('#amanhas').textContent = Math.floor((Date.now() - INICIO_DIVIDA) / 864e5);
+  atualizarDivida();
+  setInterval(atualizarDivida, 120);
+
+  const RESPOSTAS_PAGAR = [
+    'Erro 402: não sei quando recebo.',
+    'Pagamento agendado pra segunda. Qual segunda? Ninguém sabe.',
+    'Transação recusada: a muié não autorizou.',
+    'Saldo insuficiente. Tenta pedir pra vó.',
+    'Sistema fora do ar. Volte amanhã (ou segunda).',
+  ];
+  let iPagar = 0;
+  $('#btn-pagar').addEventListener('click', () => {
+    $('#resposta-divida').textContent = RESPOSTAS_PAGAR[iPagar++ % RESPOSTAS_PAGAR.length];
+  });
+  $('#btn-pedir').addEventListener('click', () => {
+    $('#resposta-divida').textContent = 'Limite de crédito: R$ 0,00. Motivo: histórico.';
+  });
+
+  /* ---------- Galeria ---------- */
+  const lb = $('#lightbox');
+  const lbImg = $('img', lb);
+  const lbLegenda = $('figcaption', lb);
+  $$('.polaroid').forEach(p => p.addEventListener('click', () => {
+    const img = $('img', p);
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbLegenda.textContent = $('span', p).textContent;
+    lb.classList.add('aberto');
+    $('.fechar', lb).focus();
+  }));
+  lb.addEventListener('click', e => {
+    if (e.target === lb || e.target.closest('.fechar')) lb.classList.remove('aberto');
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('aberto'); });
+
+  /* ---------- Reações do Top 10 ---------- */
+  function flutuar(emoji, x, y) {
+    const s = document.createElement('span');
+    s.className = 'flutuante';
+    s.textContent = emoji;
+    s.style.left = x - 14 + 'px';
+    s.style.top = y - 20 + 'px';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1200);
+  }
+  $$('.reagir').forEach(b => {
+    const chave = 'henrique19-reacao-' + b.dataset.id;
+    const contador = $('b', b);
+    let n = Number(guardar.get(chave) || 0);
+    contador.textContent = n;
+    b.addEventListener('click', e => {
+      n++;
+      guardar.set(chave, n);
+      contador.textContent = n;
+      const r = b.getBoundingClientRect();
+      flutuar('😂', e.clientX || r.left + r.width / 2, e.clientY || r.top);
+    });
+  });
+
+  /* ---------- Bolo ---------- */
+  const velasEl = $('#velas');
+  const msgBolo = txt => { $('#bolo-msg').textContent = txt; };
+  const TOTAL_VELAS = 19;
+  const VELA_TRUQUE = 6;
+  let reacendeu = 0;
+  let reacendendo = false;
+  let festejou = false;
+  let timerFesta;
+  for (let i = 0; i < TOTAL_VELAS; i++) {
+    const v = document.createElement('button');
+    v.type = 'button';
+    v.className = 'vela';
+    v.setAttribute('aria-label', 'Vela ' + (i + 1));
+    v.innerHTML = '<span class="chama"></span>';
+    v.addEventListener('click', () => apagar(i));
+    velasEl.appendChild(v);
+  }
+  const velas = $$('.vela', velasEl);
+  const todasApagadas = () => velas.every(v => v.classList.contains('apagada'));
+  function apagar(i) {
+    const v = velas[i];
+    if (v.classList.contains('apagada')) return;
+    v.classList.add('apagada');
+    if (i === VELA_TRUQUE && reacendeu < 2) {
+      reacendeu++;
+      reacendendo = true;
+      const qual = reacendeu;
+      setTimeout(() => {
+        v.classList.remove('apagada');
+        reacendendo = false;
+        msgBolo(qual === 1 ? 'A 7ª vela voltou. Igual a dívida: sempre volta.' : 'De novo? Essa vela é você pedindo 7 conto.');
+      }, 900);
+    }
+    clearTimeout(timerFesta);
+    timerFesta = setTimeout(() => {
+      if (!festejou && !reacendendo && todasApagadas()) {
+        festejou = true;
+        msgBolo('🎉 Pedido feito! Se foi pagar os 7 conto, já tá realizado.');
+        confete(280);
+        tocarParabens();
+      }
+    }, 1000);
+  }
+  $('#btn-assoprar').addEventListener('click', () => {
+    velas.forEach((v, i) => setTimeout(() => apagar(i), i * 45));
+  });
+  $('#btn-microfone').addEventListener('click', async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { msgBolo('Sem microfone por aqui. Usa o botão mesmo, fiot.'); return; }
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch {
+      msgBolo('Sem microfone? Usa o botão mesmo, fiot.');
+      return;
+    }
+    const ac = ctxAudio();
+    const fonte = ac.createMediaStreamSource(stream);
+    const analisador = ac.createAnalyser();
+    analisador.fftSize = 512;
+    fonte.connect(analisador);
+    const dados = new Uint8Array(analisador.fftSize);
+    const fim = performance.now() + 20000;
+    let ultimaVela = 0;
+    msgBolo('Pode assoprar no microfone! 🌬️');
+    (function ouvir(agora) {
+      analisador.getByteTimeDomainData(dados);
+      let soma = 0;
+      for (const valor of dados) { const x = (valor - 128) / 128; soma += x * x; }
+      const volume = Math.sqrt(soma / dados.length);
+      if (volume > 0.18 && agora - ultimaVela > 70) {
+        const acesa = velas.findIndex(v => !v.classList.contains('apagada'));
+        if (acesa >= 0) { apagar(acesa); ultimaVela = agora; }
+      }
+      if (performance.now() < fim && !festejou) requestAnimationFrame(ouvir);
+      else { stream.getTracks().forEach(t => t.stop()); fonte.disconnect(); }
+    })(performance.now());
+  });
+
+  /* ---------- Pauta da resenha ---------- */
+  $$('.pauta input').forEach(cb => {
+    const chave = 'henrique19-pauta-' + cb.dataset.id;
+    cb.checked = guardar.get(chave) === '1';
+    cb.addEventListener('change', () => {
+      guardar.set(chave, cb.checked ? '1' : '0');
+      if (cb.checked) {
+        const r = cb.getBoundingClientRect();
+        confete(40, r.left + r.width / 2, r.top);
+        if (cb.dataset.id === 'divida') toast('Mentira. Ninguém acredita.');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
